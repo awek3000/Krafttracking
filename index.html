@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Krafttracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#533e99">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kraft">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<section id="log">
+  <h1>Training</h1>
+  <div class="card timer" id="timer">
+    <label>Pause</label>
+    <div class="t" id="tt" role="timer" aria-live="off">0:00</div>
+    <div class="chips" id="adj">
+      <button class="chip" data-add="-15">−15 s</button>
+      <button class="chip" data-add="15">+15 s</button>
+      <button class="chip" id="tstop">Stopp</button>
+    </div>
+    <div class="chips" id="presets" aria-label="Automatische Pause nach dem Speichern"></div>
+  </div>
+  <h2>Plan für heute</h2>
+  <select id="planSel" aria-label="Plan für heute"></select>
+  <div class="card" id="planEx"></div>
+  <button class="ghost" id="adhoc">+ Übung ohne Plan eintragen</button>
+  <h2>Heute</h2>
+  <div class="card" id="today"></div>
+</section>
+
+<section id="plans" class="hidden">
+  <h1>Pläne</h1>
+  <div id="planList"></div>
+  <button class="primary" id="newPlan">Neuen Plan anlegen</button>
+</section>
+
+<section id="hist" class="hidden">
+  <h1>Verlauf</h1>
+  <label for="hex">Übung</label>
+  <select id="hex"></select>
+  <h2>Bestes Gewicht pro Tag</h2>
+  <div class="card" id="chart"></div>
+  <h2>Alle Sätze</h2>
+  <div class="card" id="all"></div>
+  <h2>Speichercheck</h2>
+  <div class="card" id="store"></div>
+  <h2>Sicherung</h2>
+  <div class="card col">
+    <button class="ghost" id="export">Daten als Datei speichern</button>
+    <label class="lbl" for="imp">Sicherung importieren</label>
+    <button class="ghost hidden" id="persistBtn">Dauerhaften Speicher anfordern</button>
+    <input type="file" id="imp">
+  </div>
+</section>
+</main>
+<nav role="tablist">
+  <button role="tab" aria-selected="true" data-tab="log">Training</button>
+  <button role="tab" aria-selected="false" data-tab="plans">Pläne</button>
+  <button role="tab" aria-selected="false" data-tab="hist">Verlauf</button>
+</nav>
+
+<dialog id="dlg" aria-labelledby="dname">
+  <div class="dhead"><div><h1 id="dname"></h1><div id="dinfo"></div></div>
+    <button class="ghost" id="dclose">Schließen</button></div>
+  <div id="dadhoc" class="hidden">
+    <label for="ex">Übung</label>
+    <input id="ex" list="exlist" placeholder="z. B. Kniebeuge" autocomplete="off">
+    <datalist id="exlist"></datalist>
+  </div>
+  <div class="card dform">
+    <div class="row">
+      <div><label for="reps">Wiederholungen</label><input id="reps" type="number" inputmode="numeric"></div>
+      <div><label for="kg">Gewicht</label><input id="kg" type="number" inputmode="decimal" step="0.5"></div>
+    </div>
+    <div class="chips" id="units">
+      <span>Einheit</span>
+      <button class="chip" data-unit="lb" aria-pressed="true">lb</button>
+      <button class="chip" data-unit="kg" aria-pressed="false">kg</button></div>
+    <button class="primary" id="save">Satz speichern</button>
+    <div class="dtimer" id="dtimer"><span>Pause</span><b id="dtt">0:00</b>
+      <button class="chip" id="dplus">+15 s</button><button class="chip" id="dstop">Stopp</button></div>
+  </div>
+  <h2>Heute bei dieser Übung</h2>
+  <div class="card" id="dsets"></div>
+</dialog>
+
+<dialog id="cdlg" aria-labelledby="ctext">
+  <p id="ctext"></p>
+  <div class="row"><button id="ccancel">Abbrechen</button><button id="cok">OK</button></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
