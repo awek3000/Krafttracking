@@ -531,14 +531,16 @@ dialog::backdrop {
 /* Übersicht "Alle Übungen" -------------------------------------------------- */
 
 /* Farbpalette für die Linien im Diagramm und die Legende (aus ate.ase).
-   Pro Modus eine eigene Reihenfolge, damit auch die sehr dunkle und die
-   sehr helle Farbe erst am Ende vergeben werden. */
+   Das ursprüngliche Dunkelblau #162432 ist durch das hellere #597fa6 ersetzt,
+   damit es auch im Dunkelmodus sichtbar bleibt.
+   Pro Modus eine eigene Reihenfolge: Farben mit wenig Kontrast zum
+   Hintergrund werden zuletzt vergeben. */
 :root {
   --p-f8b888: #f8b888;
   --p-f88e89: #f88e89;
   --p-e86878: #e86878;
   --p-985898: #985898;
-  --p-162432: #162432;
+  --p-597fa6: #597fa6;
   --p-488888: #488888;
   --p-48bd68: #48bd68;
   --p-d8e888: #d8e888;
@@ -552,7 +554,7 @@ dialog::backdrop {
   --p-f889c8: #f889c8;
 }
 
-.c0 { --c: var(--p-162432); }
+.c0 { --c: var(--p-597fa6); }
 .c1 { --c: var(--p-e86878); }
 .c2 { --c: var(--p-48bd68); }
 .c3 { --c: var(--p-4868e8); }
@@ -581,11 +583,11 @@ dialog::backdrop {
   .c8 { --c: var(--p-e86878); }
   .c9 { --c: var(--p-8484f8); }
   .c10 { --c: var(--p-f8b8c8); }
-  .c11 { --c: var(--p-488888); }
-  .c12 { --c: var(--p-4868e8); }
-  .c13 { --c: var(--p-985898); }
-  .c14 { --c: var(--p-484888); }
-  .c15 { --c: var(--p-162432); }
+  .c11 { --c: var(--p-597fa6); }
+  .c12 { --c: var(--p-985898); }
+  .c13 { --c: var(--p-488888); }
+  .c14 { --c: var(--p-4868e8); }
+  .c15 { --c: var(--p-484888); }
 }
 
 .ln {
