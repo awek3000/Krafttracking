@@ -1,71 +1,640 @@
-/* Krafttracker – Gestaltung */
-:root{--bg:#eef1f4;--card:#fff;--ink:#1f2a37;--mute:#6b7785;--line:#d9dfe5;--acc:#2f6fed;--accink:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#12171d;--card:#1b232c;--ink:#e8edf2;--mute:#8d99a6;--line:#2b3641;--acc:#5b92ff;--accink:#0c1117}}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:520px;margin:0 auto;padding:16px 16px 90px}
-h1{font-size:28px;margin:8px 0 16px;letter-spacing:-.02em}
-h2{font-size:15px;color:var(--mute);font-weight:600;margin:24px 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
-input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-.row{display:flex;gap:10px;margin-top:12px}.row>div{flex:1}
-button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:14px;cursor:pointer}
-.primary{width:100%;margin-top:14px;background:var(--acc);color:var(--accink)}
-.ghost{background:transparent;color:var(--acc);padding:8px}
-.set{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.set:last-child{border:0}.set b{font-variant-numeric:tabular-nums}.set small{color:var(--mute)}
-.empty{color:var(--mute);padding:8px 0}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;color:var(--mute);border-radius:0;padding:16px}
-nav button[aria-selected=true]{color:var(--acc)}
-svg{width:100%;height:auto;display:block}
-.hidden{display:none}
-.timer{text-align:center}
-.timer .t{font-size:56px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
-.timer.done .t{color:var(--acc)}
-.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.chip{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:500}
-.chip[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
-.pex{display:flex;justify-content:space-between;width:100%;background:none;color:var(--ink);text-align:left;padding:12px 0;border-radius:0;border-bottom:1px solid var(--line);font-weight:500}
-.pex:last-child{border:0}.pex small{color:var(--mute);font-weight:400}.pex.sel{color:var(--acc)}
-textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:110px;resize:vertical}
-textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
-.plan{margin-bottom:12px}.plan input,.plan textarea,.plan select{margin-top:6px}
-.plan input,.plan select{height:48px}
-select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
-.xrow{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.xrow textarea{min-height:64px}
-.pex .note{display:block;margin-top:3px;white-space:pre-wrap;font-weight:400;color:var(--mute);font-size:14px}
-.pex .goal{color:var(--ink)}
-.pex.done{opacity:.45}
-dialog{inset:0;margin:0 auto;width:100%;max-width:520px;height:100%;max-height:100%;border:0;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);overflow:auto}
-dialog::backdrop{background:rgba(0,0,0,.5)}
-.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.dhead h1{margin:8px 0 4px}
-.dgoal{color:var(--ink);font-weight:600}.dnote{color:var(--mute);white-space:pre-wrap;margin-top:4px}
-.dtimer{display:flex;align-items:center;gap:10px;margin-top:12px}
-.dtimer span{color:var(--mute)}.dtimer b{font-size:28px;font-variant-numeric:tabular-nums}
-.dtimer.done b{color:var(--acc)}
-#store .set b{text-align:right}
-#store .set{gap:16px}
-.col button,.col .lbl{display:block;width:100%;text-align:left}
-.lbl{font-weight:600;color:var(--acc);padding:8px;border-radius:12px;cursor:pointer}
-#cdlg{height:auto;max-height:none;inset:0;margin:auto;width:calc(100% - 32px);max-width:360px;border-radius:16px;padding:20px;background:var(--card);border:1px solid var(--line)}
-#cdlg p{margin:0 0 16px;font-size:17px}
-#cdlg .row{margin-top:0}
-#cdlg .row button{flex:1;background:var(--bg);color:var(--ink)}
-#cdlg #cok{background:var(--acc);color:var(--accink)}.dtimer .chip:first-of-type{margin-left:auto}
+/* ==========================================================================
+   Krafttracker – Gestaltung
+   Aufbau:
+   1. Farben (Hell/Dunkel)
+   2. Grundlagen
+   3. Formulare und Knöpfe
+   4. Karten und Listen
+   5. Navigation
+   6. Pausentimer
+   7. Plan (Übersicht und Editor)
+   8. Fenster (Übung, Rückfrage)
+   9. Verlauf, Speichercheck, Sicherung
+   ========================================================================== */
 
-/* Ehemals Inline-Styles */
-#planEx{margin-top:10px}
-#imp{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-#dadhoc{margin-top:12px}
-.dform{margin-top:14px}
-.dform .row{margin-top:0}
-#units{justify-content:flex-start;margin-top:12px}
-#units span{color:var(--mute);align-self:center}
-.lnote{margin-top:10px}
-.dprog{margin-top:6px;color:var(--mute)}
+
+/* 1. Farben ---------------------------------------------------------------- */
+
+:root {
+  --bg: #eef1f4;        /* Seitenhintergrund */
+  --card: #fff;         /* Karten */
+  --ink: #1f2a37;       /* Text */
+  --mute: #6b7785;      /* Nebentext */
+  --line: #d9dfe5;      /* Linien und Rahmen */
+  --acc: #2f6fed;       /* Akzentfarbe */
+  --accink: #fff;       /* Text auf Akzentfarbe */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12171d;
+    --card: #1b232c;
+    --ink: #e8edf2;
+    --mute: #8d99a6;
+    --line: #2b3641;
+    --acc: #5b92ff;
+    --accink: #0c1117;
+  }
+}
+
+
+/* 2. Grundlagen ------------------------------------------------------------ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.4 -apple-system, system-ui, "Segoe UI", sans-serif;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 16px 16px 90px;
+}
+
+h1 {
+  font-size: 28px;
+  margin: 8px 0 16px;
+  letter-spacing: -.02em;
+}
+
+h2 {
+  font-size: 15px;
+  color: var(--mute);
+  font-weight: 600;
+  margin: 24px 0 8px;
+}
+
+svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+/* 3. Formulare und Knöpfe -------------------------------------------------- */
+
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--mute);
+  margin-bottom: 4px;
+}
+
+input,
+select {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* Auswahlfeld mit eigenem Pfeil statt iOS-Standarddarstellung */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--mute) 50%),
+    linear-gradient(135deg, var(--mute) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 55%, calc(100% - 15px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+
+input:focus,
+select:focus,
+button:focus-visible,
+textarea:focus {
+  outline: 2px solid var(--acc);
+  outline-offset: 1px;
+}
+
+/* Zwei oder mehr Felder nebeneinander */
+.row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.row > div {
+  flex: 1;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+}
+
+.primary {
+  width: 100%;
+  margin-top: 14px;
+  background: var(--acc);
+  color: var(--accink);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--acc);
+  padding: 8px;
+}
+
+/* Auswahl-Knöpfe (Pausenzeit, Einheit) */
+.chips {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.chip {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.chip[aria-pressed=true] {
+  background: var(--acc);
+  color: var(--accink);
+  border-color: var(--acc);
+}
+
+
+/* 4. Karten und Listen ----------------------------------------------------- */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+/* Eine Zeile in einer Satzliste */
+.set {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.set:last-child {
+  border: 0;
+}
+
+.set b {
+  font-variant-numeric: tabular-nums;
+}
+
+.set small {
+  color: var(--mute);
+}
+
+.empty {
+  color: var(--mute);
+  padding: 8px 0;
+}
+
+
+/* 5. Navigation ------------------------------------------------------------ */
+
+nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+nav button {
+  flex: 1;
+  background: none;
+  color: var(--mute);
+  border-radius: 0;
+  padding: 16px;
+}
+
+nav button[aria-selected=true] {
+  color: var(--acc);
+}
+
+
+/* 6. Pausentimer ----------------------------------------------------------- */
+
+/* Großer Timer auf der Trainingsseite */
+.timer {
+  text-align: center;
+}
+
+.timer .t {
+  font-size: 56px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+}
+
+.timer.done .t {
+  color: var(--acc);
+}
+
+/* Kleiner Timer im Übungsfenster */
+.dtimer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dtimer span {
+  color: var(--mute);
+}
+
+.dtimer b {
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dtimer.done b {
+  color: var(--acc);
+}
+
+.dtimer .chip:first-of-type {
+  margin-left: auto;
+}
+
+
+/* 7. Plan ------------------------------------------------------------------ */
+
+/* Übungsliste des Tagesplans */
+#planEx {
+  margin-top: 10px;
+}
+
+.pex {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  padding: 12px 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+}
+
+.pex:last-child {
+  border: 0;
+}
+
+.pex small {
+  color: var(--mute);
+  font-weight: 400;
+}
+
+.pex .goal {
+  color: var(--ink);
+}
+
+.pex .note {
+  display: block;
+  margin-top: 3px;
+  white-space: pre-wrap;
+  font-weight: 400;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+/* Erledigte Übung: abgeblendet */
+.pex.done {
+  opacity: .45;
+}
+
+.pex.sel {
+  color: var(--acc);
+}
+
+/* Plan-Editor */
+.plan {
+  margin-bottom: 12px;
+}
+
+.plan input,
+.plan textarea,
+.plan select {
+  margin-top: 6px;
+}
+
+.plan input,
+.plan select {
+  height: 48px;
+}
+
+.xrow {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+.xrow textarea {
+  min-height: 64px;
+}
+
+.lnote {
+  margin-top: 10px;
+}
+
+
+/* 8. Fenster --------------------------------------------------------------- */
+
+/* Übungsfenster (Vollbild) */
+dialog {
+  inset: 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 520px;
+  height: 100%;
+  max-height: 100%;
+  border: 0;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--ink);
+  overflow: auto;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, .5);
+}
+
+.dhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.dhead h1 {
+  margin: 8px 0 4px;
+}
+
+.dgoal {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.dnote {
+  color: var(--mute);
+  white-space: pre-wrap;
+  margin-top: 4px;
+}
+
+.dprog {
+  margin-top: 6px;
+  color: var(--mute);
+}
+
+#dadhoc {
+  margin-top: 12px;
+}
+
+.dform {
+  margin-top: 14px;
+}
+
+.dform .row {
+  margin-top: 0;
+}
+
+#units {
+  justify-content: flex-start;
+  margin-top: 12px;
+}
+
+#units span {
+  color: var(--mute);
+  align-self: center;
+}
+
+/* Rückfrage-Fenster (Löschen bestätigen) */
+#cdlg {
+  height: auto;
+  max-height: none;
+  inset: 0;
+  margin: auto;
+  width: calc(100% - 32px);
+  max-width: 360px;
+  border-radius: 16px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+#cdlg p {
+  margin: 0 0 16px;
+  font-size: 17px;
+}
+
+#cdlg .row {
+  margin-top: 0;
+}
+
+#cdlg .row button {
+  flex: 1;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+#cdlg #cok {
+  background: var(--acc);
+  color: var(--accink);
+}
+
+
+/* 9. Verlauf, Speichercheck, Sicherung ------------------------------------- */
+
+#store .set b {
+  text-align: right;
+}
+
+#store .set {
+  gap: 16px;
+}
+
+.col button,
+.col .lbl {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+/* "Sicherung importieren" sieht aus wie ein Knopf, ist aber ein Etikett */
+.lbl {
+  font-weight: 600;
+  color: var(--acc);
+  padding: 8px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* Dateifeld: unsichtbar, aber für iOS bedienbar */
+#imp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+
+/* Übersicht "Alle Übungen" -------------------------------------------------- */
+
+/* 16 Farben für die Linien im Diagramm und die Legende */
+.c0 { --c: hsl(0 70% 52%); }
+.c1 { --c: hsl(22 70% 52%); }
+.c2 { --c: hsl(45 70% 52%); }
+.c3 { --c: hsl(68 70% 52%); }
+.c4 { --c: hsl(90 70% 52%); }
+.c5 { --c: hsl(112 70% 52%); }
+.c6 { --c: hsl(135 70% 52%); }
+.c7 { --c: hsl(158 70% 52%); }
+.c8 { --c: hsl(180 70% 52%); }
+.c9 { --c: hsl(202 70% 52%); }
+.c10 { --c: hsl(225 70% 52%); }
+.c11 { --c: hsl(248 70% 52%); }
+.c12 { --c: hsl(270 70% 52%); }
+.c13 { --c: hsl(292 70% 52%); }
+.c14 { --c: hsl(315 70% 52%); }
+.c15 { --c: hsl(338 70% 52%); }
+
+.ln {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.pt {
+  fill: var(--c);
+}
+
+.ax {
+  font-size: 11px;
+  fill: var(--mute);
+}
+
+.ax.end {
+  text-anchor: end;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: var(--c);
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+/* Tabelle: Übungen untereinander, Tage nebeneinander (seitlich scrollbar) */
+.tablewrap {
+  overflow-x: auto;
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tbl th,
+.tbl td {
+  padding: 8px 10px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.tbl thead th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mute);
+}
+
+/* Erste Spalte bleibt beim seitlichen Scrollen stehen */
+.tbl th:first-child {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  font-weight: 600;
+  background: var(--card);
+}
+
+.tbl tbody tr:last-child th,
+.tbl tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tbl .none {
+  color: var(--mute);
+}

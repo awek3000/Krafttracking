@@ -36,8 +36,10 @@ function renderLog(){
 }
 function renderHist(){
   const list=exercises(), sel=$("hex"), cur=sel.value;
-  sel.innerHTML=list.map(e=>`<option>${esc(e)}</option>`).join("");
-  if(list.includes(cur))sel.value=cur;
+  sel.innerHTML='<option value="__all__">Alle Übungen</option>'+list.map(e=>`<option>${esc(e)}</option>`).join("");
+  sel.value=list.includes(cur)?cur:"__all__";
+  if(sel.value==="__all__")return renderHistAll(list);
+  $("hall").textContent="Alle Sätze";
   const rows=sets.filter(s=>s.ex===sel.value).sort((a,b)=>b.t-a.t);
   $("all").innerHTML=rows.length?rows.map(setRow).join(""):'<div class="empty">Noch keine Daten.</div>';
   const best={};
@@ -54,6 +56,53 @@ function renderHist(){
    ${pts.map((q,i)=>`<circle cx="${X(i)}" cy="${Y(q[1])}" r="4" fill="var(--acc)"/>`).join("")}
    <text x="${p}" y="14" font-size="12" fill="var(--mute)">${hi} ${U}</text>
    <text x="${p}" y="${H-6}" font-size="12" fill="var(--mute)">${lo} ${U}</text></svg>`;
+}
+
+// Übersicht: alle Übungen gleichzeitig (Diagramm + Tabelle)
+function renderHistAll(names){
+  $("hall").textContent="Übersicht nach Tag (neueste links)";
+  if(!sets.length){
+    $("chart").innerHTML=$("all").innerHTML='<div class="empty">Noch keine Daten.</div>';
+    return;
+  }
+  const F=2.20462,toLb=s=>(s.unit||"lb")==="kg"?s.kg*F:s.kg;
+  // bester Satz je Übung und Tag (verglichen in lb)
+  const best={},daySet=new Set();
+  sets.forEach(s=>{
+    const d=day(s.t),k=s.ex+"|"+d;daySet.add(d);
+    if(!best[k]||toLb(s)>toLb(best[k]))best[k]=s;
+  });
+  const days=[...daySet].sort();
+  const fmtDay=d=>d.slice(8,10)+"."+d.slice(5,7)+"."+d.slice(2,4);
+  const colorOf=i=>"c"+(i*5)%16; // Farben weit auseinander verteilt
+
+  // Diagramm: eine Linie pro Übung, Werte in lb
+  const vals=Object.values(best).map(toLb),lo=Math.round(Math.min(...vals)),hi=Math.round(Math.max(...vals)),span=hi-lo||1;
+  const W=360,H=220,pl=34,pr=12,top=14,bot=34;
+  const X=i=>days.length>1?pl+i*(W-pl-pr)/(days.length-1):(pl+W-pr)/2;
+  const Y=v=>H-bot-(v-lo)/span*(H-top-bot);
+  const lines=names.map((n,ni)=>{
+    const pts=days.map((d,i)=>best[n+"|"+d]?[X(i),Y(toLb(best[n+"|"+d]))]:null).filter(Boolean);
+    const c=colorOf(ni);
+    return (pts.length>1?`<path class="ln ${c}" d="${pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+","+q[1].toFixed(1)).join("")}"/>`:"")+
+      pts.map(q=>`<circle class="pt ${c}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3"/>`).join("");
+  }).join("");
+  const mixed=sets.some(s=>s.unit==="kg");
+  $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bestes Gewicht pro Tag, alle Übungen">
+    <text class="ax" x="2" y="${Y(hi)+4}">${hi}</text>
+    <text class="ax" x="2" y="${Y(lo)+4}">${lo}</text>
+    <text class="ax" x="${pl}" y="${H-8}">${fmtDay(days[0])}</text>
+    <text class="ax end" x="${W-pr}" y="${H-8}">${fmtDay(days[days.length-1])}</text>
+    ${lines}</svg>
+    <div class="legend">${names.map((n,ni)=>`<span class="key"><i class="dot ${colorOf(ni)}"></i>${esc(n)}</span>`).join("")}</div>
+    <div class="hint">Bestes Gewicht pro Tag in lb${mixed?" (kg-Sätze umgerechnet)":""}.</div>`;
+
+  // Tabelle: Übungen × Tage, neueste Tage links
+  const desc=[...days].reverse();
+  const cell=(n,d)=>{const s=best[n+"|"+d];return s?`<td>${s.kg}${s.unit==="kg"?" kg":""}</td>`:'<td class="none">–</td>'};
+  $("all").innerHTML=`<div class="tablewrap"><table class="tbl"><thead><tr><th>Übung</th>${desc.map(d=>`<th>${fmtDay(d)}</th>`).join("")}</tr></thead>
+    <tbody>${names.map(n=>`<tr><th scope="row">${esc(n)}</th>${desc.map(d=>cell(n,d)).join("")}</tr>`).join("")}</tbody></table></div>
+    <div class="hint">Gewicht in lb, sofern nicht anders angegeben. Einzelne Sätze löschst du in der Ansicht der jeweiligen Übung.</div>`;
 }
 
 // ---------- Pläne ----------
@@ -251,15 +300,19 @@ $("imp").onchange=()=>{const f=$("imp").files[0];if(f)importFile(f).catch(()=>as
 async function renderStore(){
   let writable=true;
   try{localStorage.setItem("krafttracker:probe","1");localStorage.removeItem("krafttracker:probe")}catch(e){writable=false}
-  let persisted=null;
-  try{if(navigator.storage?.persisted)persisted=await navigator.storage.persisted()}catch(e){}
+  let persisted=null,why="";
+  if(!navigator.storage?.persisted)why="Abfrage wird hier nicht unterstützt (iOS 17 oder neuer nötig)";
+  else try{persisted=await navigator.storage.persisted()}catch(e){why="Abfrage fehlgeschlagen"}
+  const standalone=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
   const kb=Math.max(1,Math.round((JSON.stringify(sets).length+JSON.stringify(plans).length)/1024));
   const last=load("krafttracker:lastExport",0),age=last?Math.floor((Date.now()-last)/864e5):null;
   const row=(a,b)=>`<div class="set"><span>${a}</span><b>${b}</b></div>`;
   $("store").innerHTML=
     row("Gespeichert",`${sets.length} ${sets.length===1?"Satz":"Sätze"}, ${plans.length} ${plans.length===1?"Plan":"Pläne"} (ca. ${kb} KB)`)+
     row("Schreibtest",writable?"in Ordnung":"Fehler: Speichern nicht möglich")+
-    row("Dauerhafter Speicher",persisted===true?"bestätigt":persisted===false?"nicht bestätigt":"vom Browser nicht angegeben")+
+    row("Dauerhafter Speicher",persisted===true?"bestätigt":persisted===false?"nicht bestätigt":why||"vom Browser nicht angegeben")+
+    row("Gestartet als",standalone?"Home-Bildschirm-App":"Browser-Tab (nicht installiert)")+
+    row("Technik",`HTTPS: ${window.isSecureContext?"ja":"nein"} · storage: ${navigator.storage?"da":"fehlt"} · persisted: ${typeof navigator.storage?.persisted} · persist: ${typeof navigator.storage?.persist}`)+
     row("Letzte Sicherung",age===null?"noch nie – bitte jetzt sichern":age===0?"heute":`vor ${age} Tag${age===1?"":"en"}${age>30?" – Zeit für eine neue":""}`);
   $("persistBtn").classList.toggle("hidden",persisted!==false);
 }
