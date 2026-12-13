@@ -530,28 +530,68 @@ dialog::backdrop {
 
 /* Übersicht "Alle Übungen" -------------------------------------------------- */
 
-/* 16 Farben für die Linien im Diagramm und die Legende */
-.c0 { --c: hsl(0 70% 52%); }
-.c1 { --c: hsl(22 70% 52%); }
-.c2 { --c: hsl(45 70% 52%); }
-.c3 { --c: hsl(68 70% 52%); }
-.c4 { --c: hsl(90 70% 52%); }
-.c5 { --c: hsl(112 70% 52%); }
-.c6 { --c: hsl(135 70% 52%); }
-.c7 { --c: hsl(158 70% 52%); }
-.c8 { --c: hsl(180 70% 52%); }
-.c9 { --c: hsl(202 70% 52%); }
-.c10 { --c: hsl(225 70% 52%); }
-.c11 { --c: hsl(248 70% 52%); }
-.c12 { --c: hsl(270 70% 52%); }
-.c13 { --c: hsl(292 70% 52%); }
-.c14 { --c: hsl(315 70% 52%); }
-.c15 { --c: hsl(338 70% 52%); }
+/* Farbpalette für die Linien im Diagramm und die Legende (aus ate.ase).
+   Pro Modus eine eigene Reihenfolge, damit auch die sehr dunkle und die
+   sehr helle Farbe erst am Ende vergeben werden. */
+:root {
+  --p-f8b888: #f8b888;
+  --p-f88e89: #f88e89;
+  --p-e86878: #e86878;
+  --p-985898: #985898;
+  --p-162432: #162432;
+  --p-488888: #488888;
+  --p-48bd68: #48bd68;
+  --p-d8e888: #d8e888;
+  --p-e8f8f8: #e8f8f8;
+  --p-a8b8f8: #a8b8f8;
+  --p-8484f8: #8484f8;
+  --p-484888: #484888;
+  --p-4868e8: #4868e8;
+  --p-68a8e8: #68a8e8;
+  --p-f8b8c8: #f8b8c8;
+  --p-f889c8: #f889c8;
+}
+
+.c0 { --c: var(--p-162432); }
+.c1 { --c: var(--p-e86878); }
+.c2 { --c: var(--p-48bd68); }
+.c3 { --c: var(--p-4868e8); }
+.c4 { --c: var(--p-f88e89); }
+.c5 { --c: var(--p-985898); }
+.c6 { --c: var(--p-488888); }
+.c7 { --c: var(--p-f889c8); }
+.c8 { --c: var(--p-8484f8); }
+.c9 { --c: var(--p-68a8e8); }
+.c10 { --c: var(--p-f8b888); }
+.c11 { --c: var(--p-484888); }
+.c12 { --c: var(--p-a8b8f8); }
+.c13 { --c: var(--p-d8e888); }
+.c14 { --c: var(--p-f8b8c8); }
+.c15 { --c: var(--p-e8f8f8); }
+
+@media (prefers-color-scheme: dark) {
+  .c0 { --c: var(--p-e8f8f8); }
+  .c1 { --c: var(--p-f88e89); }
+  .c2 { --c: var(--p-a8b8f8); }
+  .c3 { --c: var(--p-d8e888); }
+  .c4 { --c: var(--p-f889c8); }
+  .c5 { --c: var(--p-68a8e8); }
+  .c6 { --c: var(--p-f8b888); }
+  .c7 { --c: var(--p-48bd68); }
+  .c8 { --c: var(--p-e86878); }
+  .c9 { --c: var(--p-8484f8); }
+  .c10 { --c: var(--p-f8b8c8); }
+  .c11 { --c: var(--p-488888); }
+  .c12 { --c: var(--p-4868e8); }
+  .c13 { --c: var(--p-985898); }
+  .c14 { --c: var(--p-484888); }
+  .c15 { --c: var(--p-162432); }
+}
 
 .ln {
   fill: none;
   stroke: var(--c);
-  stroke-width: 2;
+  stroke-width: 2.5;
   stroke-linejoin: round;
 }
 
@@ -588,6 +628,7 @@ dialog::backdrop {
   border-radius: 50%;
   margin-right: 6px;
   background: var(--c);
+  border: 1px solid var(--line);
 }
 
 .hint {
